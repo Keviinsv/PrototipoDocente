@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Registrarse{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg p-4">
+            <h2 class="card-title text-center mb-4">Registro de Docente</h2>
+            <form method="POST" action="{{ url_for('auth.register') }}">
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre Completo</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Correo Electrónico</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+                <div class="mb-3">
+                    <label for="numero_nomina" class="form-label">Número de Nómina</label>
+                    <input type="text" class="form-control" id="numero_nomina" name="numero_nomina" required>
+                </div>
+                <div class="mb-3">
+                    <label for="institucion" class="form-label">Institución</label>
+                    <select class="form-select" id="institucion" name="institucion" required>
+                        <option value="">Selecciona una institución</option>
+                        <option value="Ixtepec">Ixtepec</option>
+                        <option value="Juchitan">Juchitán</option>
+                        <option value="Tehuantepec">Tehuantepec</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="carrera_id" class="form-label">Carrera</label>
+                    <select class="form-select" id="carrera_id" name="carrera_id" required>
+                        <option value="">Selecciona una institución primero</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="materia_impartida" class="form-label">Materia Impartida</label>
+                    <input type="text" class="form-control" id="materia_impartida" name="materia_impartida" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Registrar</button>
+            </form>
+            <p class="text-center mt-3">
+                ¿Ya tienes una cuenta? <a href="{{ url_for('auth.login') }}">Inicia Sesión aquí</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('institucion').addEventListener('change', function() {
+        const institucionSeleccionada = this.value;
+        const selectCarreras = document.getElementById('carrera_id');
+        selectCarreras.innerHTML = '<option value="">Cargando carreras...</option>';
+        selectCarreras.disabled = true;
+
+        if (institucionSeleccionada) {
+            fetch(`/auth/carreras/${institucionSeleccionada}`)
+                .then(response => response.json())
+                .then(data => {
+                    selectCarreras.innerHTML = '<option value="">Selecciona una carrera</option>';
+                    data.carreras.forEach(carrera => {
+                        const option = document.createElement('option');
+                        option.value = carrera.id;
+                        option.textContent = carrera.nombre;
+                        selectCarreras.appendChild(option);
+                    });
+                    selectCarreras.disabled = false;
+                })
+                .catch(error => {
+                    console.error('Error al obtener las carreras:', error);
+                    selectCarreras.innerHTML = '<option value="">Error al cargar</option>';
+                    selectCarreras.disabled = true;
+                });
+        } else {
+            selectCarreras.innerHTML = '<option value="">Selecciona una institución primero</option>';
+            selectCarreras.disabled = false;
+        }
+    });
+</script>
+{% endblock %}

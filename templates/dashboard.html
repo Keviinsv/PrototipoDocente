@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg p-4">
+            <h2 class="card-title text-center mb-4">Bienvenido, {{ current_user.nombre }}</h2>
+            <p class="lead text-center">¡Es un gusto verte de nuevo en el sistema!</p>
+
+            <div class="mt-4">
+                <h3 class="mb-3">Tu Información de Docente:</h3>
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>Correo Electrónico:</strong> {{ current_user.email }}</li>
+                    <li class="list-group-item"><strong>Número de Nómina:</strong> {{ current_user.numero_nomina }}</li>
+                    <li class="list-group-item"><strong>Carrera:</strong> {{ current_user.carrera }}</li>
+                    <li class="list-group-item"><strong>Institución:</strong> {{ current_user.institucion }}</li>
+                    <li class="list-group-item"><strong>Materia Impartida:</strong> {{ current_user.materia_impartida }}</li>
+                </ul>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="{{ url_for('dashboard.home') }}" class="btn btn-danger btn-lg">Ver Cursos</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
